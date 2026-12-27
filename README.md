@@ -61,3 +61,7 @@ When run from this folder with `npm start` or `npm run dev`, it uses `data/`, wh
 | `PHOTO_DATA_DIR` | Where photos and settings are stored |
 | `GOOGLE_SHARED_CLIENT` | Path to a shared registration file |
 | `LP_COMMAND` | Print command. Point it at a script to test without paper. |
+
+## Licence
+
+[MIT](LICENSE). The libraries it uses have their own licences.

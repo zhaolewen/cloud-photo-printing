@@ -100,5 +100,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zhaolewen/cloud-photo-printing.git"
-  }
+  },
+  "license": "MIT"
 }
