@@ -1,0 +1,104 @@
+{
+  "name": "photo-printing",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch-path=server --watch-path=shared server/index.ts --dev",
+    "build": "tsc --noEmit && vite build",
+    "start": "vite build && node server/index.ts",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "build:app": "vite build && esbuild electron/main.ts server/app.ts --bundle --packages=external --platform=node --format=esm --splitting --outbase=. --outdir=dist-electron",
+    "app": "npm run build:app && electron .",
+    "package": "node build/check-client.ts && npm run build:app && electron-builder --mac"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "productName": "Photo Printing",
+  "description": "Print photos from Google Photos on a local printer",
+  "main": "dist-electron/electron/main.js",
+  "build": {
+    "appId": "io.github.photo-printing",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "extraResources": [
+      {
+        "from": "build",
+        "to": ".",
+        "filter": [
+          "google-client.json"
+        ]
+      }
+    ],
+    "electronLanguages": [
+      "en"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "mac": {
+      "category": "public.app-category.photography",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "Photo Printing"
+    },
+    "publish": null,
+    "artifactName": "Photo-Printing-${version}-${arch}.${ext}"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhaolewen/cloud-photo-printing.git"
+  }
+}

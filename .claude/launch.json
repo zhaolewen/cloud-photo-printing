@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "photo-printing", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5178 }
+  ]
+}

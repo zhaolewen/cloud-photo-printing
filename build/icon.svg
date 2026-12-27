@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop offset="0" stop-color="#f7f7f7"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#0b6e96"/><stop offset="1" stop-color="#f3c892"/></linearGradient>
+    <clipPath id="p"><rect x="312" y="236" width="400" height="380"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="268" y="204" width="488" height="608" rx="10" fill="#000" opacity=".18"/>
+  <rect x="268" y="192" width="488" height="608" rx="10" fill="#fff"/>
+  <g clip-path="url(#p)">
+    <rect x="312" y="236" width="400" height="380" fill="url(#sky)"/>
+    <circle cx="610" cy="346" r="44" fill="#fff3c4"/>
+    <path d="M312 560 440 400 540 540 610 460 712 580V616H312Z" fill="#29473a"/>
+  </g>
+  <rect x="180" y="716" width="664" height="124" rx="28" fill="#1c1c1c"/>
+  <rect x="244" y="764" width="536" height="14" rx="7" fill="#5c5c5c"/>
+</svg>
