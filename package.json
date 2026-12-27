@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "build:app": "vite build && esbuild electron/main.ts server/app.ts --bundle --packages=external --platform=node --format=esm --splitting --outbase=. --outdir=dist-electron",
     "app": "npm run build:app && electron .",
-    "package": "node build/check-client.ts && npm run build:app && electron-builder --mac"
+    "package": "node build/check-client.ts && node build/notices.ts && npm run build:app && electron-builder --mac"
   },
   "dependencies": {
     "express": "^5.3.0",
@@ -58,8 +58,13 @@
         "from": "build",
         "to": ".",
         "filter": [
-          "google-client.json"
+          "google-client.json",
+          "THIRD-PARTY-LICENSES.txt"
         ]
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
       }
     ],
     "electronLanguages": [

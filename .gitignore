@@ -5,3 +5,4 @@ data/
 dist-electron/
 release/
 build/google-client.json
+build/THIRD-PARTY-LICENSES.txt

@@ -64,4 +64,5 @@ When run from this folder with `npm start` or `npm run dev`, it uses `data/`, wh
 
 ## Licence
 
-[MIT](LICENSE). The libraries it uses have their own licences.
+[MIT](LICENSE). The libraries it uses have their own licences; their notices are inside the app, in
+`Contents/Resources`.
