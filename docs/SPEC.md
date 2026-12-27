@@ -1,4 +1,4 @@
-# Photo printing app: specification
+# Cloud Photo Printing: specification
 
 Status: v0.2 · 27 December 2026
 

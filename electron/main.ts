@@ -1,6 +1,6 @@
 // The Mac app: runs the server inside the app and shows the interface in a window.
 import { randomBytes } from 'node:crypto'
-import { existsSync } from 'node:fs'
+import { existsSync, mkdirSync, renameSync } from 'node:fs'
 import path from 'node:path'
 import { app, BrowserWindow, dialog, session, shell } from 'electron'
 
@@ -31,8 +31,19 @@ app.on('web-contents-created', (_event, contents) => {
   })
 })
 
+function dataDir(): string {
+  const dir = path.join(app.getPath('userData'), 'data')
+  // The app was first called "Photo Printing": take over the photos and sign-in saved under that name.
+  const old = path.join(app.getPath('userData'), '..', 'Photo Printing', 'data')
+  if (!existsSync(dir) && existsSync(old)) {
+    mkdirSync(path.dirname(dir), { recursive: true })
+    renameSync(old, dir)
+  }
+  return dir
+}
+
 async function start(): Promise<void> {
-  process.env.PHOTO_DATA_DIR ??= path.join(app.getPath('userData'), 'data')
+  process.env.PHOTO_DATA_DIR ??= dataDir()
   const shared = path.join(app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), 'build'), 'google-client.json')
   if (existsSync(shared)) process.env.GOOGLE_SHARED_CLIENT ??= shared
 
@@ -72,7 +83,7 @@ if (app.requestSingleInstanceLock()) {
   })
   app.on('window-all-closed', () => app.quit())
   app.whenReady().then(start).catch((e: Error) => {
-    dialog.showErrorBox('Photo Printing could not start', e.message)
+    dialog.showErrorBox('Cloud Photo Printing could not start', e.message)
     app.exit(1)
   })
 } else {

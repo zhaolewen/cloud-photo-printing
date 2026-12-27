@@ -188,7 +188,7 @@ export function App() {
         onChange={(e) => { void upload([...(e.target.files ?? [])]); e.target.value = '' }} />
 
       <header>
-        <h1>Photo printing</h1>
+        <h1>Cloud Photo Printing</h1>
         {project.items.length > 0 && addButtons}
         <div className="status" role="status">
           {uploading > 0 && `Adding ${uploading} ${uploading === 1 ? 'photo' : 'photos'}…`}

@@ -1,5 +1,5 @@
 {
-  "name": "photo-printing",
+  "name": "cloud-photo-printing",
   "private": true,
   "version": "0.2.0",
   "type": "module",
@@ -36,11 +36,11 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   },
-  "productName": "Photo Printing",
+  "productName": "Cloud Photo Printing",
   "description": "Print photos from Google Photos on a local printer",
   "main": "dist-electron/electron/main.js",
   "build": {
-    "appId": "io.github.photo-printing",
+    "appId": "io.github.zhaolewen.cloud-photo-printing",
     "directories": {
       "output": "release"
     },
@@ -97,10 +97,10 @@
       "hardenedRuntime": false
     },
     "dmg": {
-      "title": "Photo Printing"
+      "title": "Cloud Photo Printing"
     },
     "publish": null,
-    "artifactName": "Photo-Printing-${version}-${arch}.${ext}"
+    "artifactName": "Cloud-Photo-Printing-${version}-${arch}.${ext}"
   },
   "repository": {
     "type": "git",

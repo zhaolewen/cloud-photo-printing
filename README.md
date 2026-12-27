@@ -1,4 +1,4 @@
-# Photo Printing
+# Cloud Photo Printing
 
 Pick photos from Google Photos, adjust and lay them out, and print them on your own photo printer. Everything runs on
 your Mac: photos go from Google to your computer to your printer, and nowhere else.
@@ -9,7 +9,7 @@ The design is described in [docs/SPEC.md](docs/SPEC.md).
 
 Needs a Mac with Apple silicon and a printer that is already set up in macOS.
 
-1. Download the `.dmg` from the Releases page and drag **Photo Printing** to Applications.
+1. Download the `.dmg` from the Releases page and drag **Cloud Photo Printing** to Applications.
 2. Open it. macOS blocks it the first time, because the app is not registered with Apple.
 3. Go to **System Settings › Privacy & Security** and click **Open Anyway**.
 
@@ -52,7 +52,7 @@ access to anyone's photos, but others could use up the project's user limit.
 
 ### Data
 
-The Mac app keeps photos, edits and the Google sign-in in `~/Library/Application Support/Photo Printing/data`.
+The Mac app keeps photos, edits and the Google sign-in in `~/Library/Application Support/Cloud Photo Printing/data`.
 When run from this folder with `npm start` or `npm run dev`, it uses `data/`, which git ignores.
 
 | Variable | Purpose |

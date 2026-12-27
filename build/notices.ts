@@ -26,5 +26,5 @@ const sections = [...new Set([...listed, ...bundled])].sort().map((dir) => {
   if (!text) throw new Error(`No licence text found for ${pkg.name}`)
   return `${'='.repeat(80)}\n${pkg.name} ${pkg.version} (${pkg.license ?? 'see below'})\n${'='.repeat(80)}\n\n${text}\n`
 })
-writeFileSync(OUT, `Photo Printing includes the libraries below. Each is used under its own licence.\n\n${sections.join('\n')}`)
+writeFileSync(OUT, `Cloud Photo Printing includes the libraries below. Each is used under its own licence.\n\n${sections.join('\n')}`)
 console.log(`${OUT}: ${sections.length} libraries`)
